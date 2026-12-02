@@ -15,6 +15,7 @@ export const PROFILE = {
 };
 
 export const NAV = [
+  { id: "talk", label: "Talk" },
   { id: "about", label: "About" },
   { id: "domains", label: "Domains" },
   { id: "projects", label: "Projects" },

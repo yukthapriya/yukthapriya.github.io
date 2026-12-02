@@ -5,6 +5,7 @@ import Experience from "@/components/Experience";
 import GitHubProvider from "@/components/GitHubProvider";
 import GitHubSection from "@/components/GitHubSection";
 import Hero from "@/components/Hero";
+import MeetMe from "@/components/MeetMe";
 import Nav from "@/components/Nav";
 import Playground from "@/components/Playground";
 import Projects from "@/components/Projects";
@@ -24,6 +25,7 @@ export default function Page() {
       <Nav />
       <main>
         <Hero />
+        <MeetMe />
         <About />
         <Domains />
         <Projects />

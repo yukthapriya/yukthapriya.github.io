@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDownRight } from "lucide-react";
+import { ArrowDownRight, Volume2 } from "lucide-react";
 import { PROFILE } from "@/lib/data";
 import { GitHubIcon, LinkedInIcon, ResearchGateIcon, ScholarIcon } from "./Icons";
 
@@ -84,7 +84,18 @@ export default function Hero() {
             ))}
           </motion.nav>
 
-          <motion.div {...fade(0.75)} className="mt-6 flex items-center gap-2">
+          <motion.div {...fade(0.75)} className="mt-6 flex flex-wrap items-center gap-3">
+            <button
+              onClick={() => {
+                document.getElementById("talk")?.scrollIntoView({ behavior: "smooth" });
+                window.dispatchEvent(new Event("ypm:intro"));
+              }}
+              className="btn-ghost"
+              style={{ background: "rgba(255,106,58,.28)", borderColor: "rgba(255,138,91,.6)" }}
+            >
+              <Volume2 size={16} /> Hear me introduce myself
+            </button>
+            <div className="flex items-center gap-2">
             {SOCIALS.map(({ href, label, Icon }) => (
               <a
                 key={label}
@@ -98,6 +109,7 @@ export default function Hero() {
                 <Icon size={17} />
               </a>
             ))}
+            </div>
           </motion.div>
         </div>
       </div>

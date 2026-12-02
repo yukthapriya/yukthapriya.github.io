@@ -125,8 +125,10 @@ function Core({ shared }: { shared: Shared }) {
       mid.current.rotation.y -= dt * 0.08;
       mid.current.rotation.z += dt * 0.04;
       inner.current.rotation.y += dt * 0.25;
-      const p = 1 + Math.sin(s.clock.elapsedTime * 1.1) * 0.025;
+      const voice = (window as unknown as { __ypmLevel?: number }).__ypmLevel ?? 0;
+      const p = 1 + Math.sin(s.clock.elapsedTime * 1.1) * 0.025 + voice * 0.35;
       inner.current.scale.setScalar(p);
+      outer.current.scale.setScalar(1 + voice * 0.12);
     }
     g.current.rotation.x = THREE.MathUtils.lerp(g.current.rotation.x, shared.pointer.y * 0.25, 0.04);
     g.current.rotation.y = THREE.MathUtils.lerp(g.current.rotation.y, shared.pointer.x * 0.35, 0.04);
