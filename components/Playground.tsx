@@ -28,7 +28,7 @@ export default function Playground() {
               Inside the <span className="serif-i text-cyan-200">systems.</span>
             </span>
           }
-          sub="Four pipelines I work with. Pick one, then select any component to see what it does and why it is there."
+          sub="Four pipelines I work with. Pick one, then click a component to see what it does and why it's there."
         />
 
         <Reveal>

@@ -16,7 +16,7 @@ export default function Experience() {
           eyebrow="Professional experience"
           title={
             <span id="exp-title">
-              Where the work <span className="serif-i text-indigo-200">has happened.</span>
+              Where I&apos;ve <span className="serif-i text-indigo-200">worked.</span>
             </span>
           }
         />

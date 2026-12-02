@@ -213,10 +213,10 @@ export default function Projects() {
           eyebrow="Featured engineering"
           title={
             <span id="projects-title">
-              Systems I&apos;ve built, <span className="serif-i text-indigo-200">end to end.</span>
+              Things I&apos;ve <span className="serif-i text-indigo-200">built.</span>
             </span>
           }
-          sub="Six projects across ML reliability, multimodal learning, research tooling, perception, AI security, and real-time collaboration. Open any project for the problem, architecture and decisions behind it."
+          sub="Six projects: ML reliability, multimodal learning, research tooling, perception, AI security and real-time collaboration. Open one for the problem, the architecture and the decisions behind it."
         />
         <div className="space-y-8 md:space-y-12">
           {PROJECTS.map((p, i) => (

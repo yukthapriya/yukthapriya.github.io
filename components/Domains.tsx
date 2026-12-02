@@ -59,10 +59,10 @@ export default function Domains() {
           eyebrow="Engineering & research domains"
           title={
             <span id="domains-title">
-              Five areas, <span className="serif-i text-indigo-200">one connected practice.</span>
+              What I <span className="serif-i text-indigo-200">work with.</span>
             </span>
           }
-          sub="Select a domain to explore it. The lines show where the disciplines depend on each other in the work I do."
+          sub="Pick a domain to see what's in it. The lines show which areas depend on each other in my work."
         />
 
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">

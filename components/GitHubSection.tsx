@@ -67,7 +67,7 @@ export default function GitHubSection() {
               On <span className="serif-i text-indigo-200">GitHub.</span>
             </span>
           }
-          sub="A selection of public repositories. Descriptions, languages, stars and activity are pulled live from GitHub's public API."
+          sub="A few of my public repositories. Descriptions, languages, stars and activity come live from GitHub's API."
         />
 
         <Reveal>

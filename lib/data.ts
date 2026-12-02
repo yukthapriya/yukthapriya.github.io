@@ -3,7 +3,7 @@ export const PROFILE = {
   roles: "Software Engineer · AI/ML Engineer · Researcher",
   headline: ["Engineering intelligent systems.", "Exploring what comes next."],
   intro:
-    "I build intelligent, reliable software across multimodal AI, machine learning systems, computer vision, generative AI, and distributed infrastructure. My work spans research experimentation and practical engineering—from model architectures and inference pipelines to scalable applications.",
+    "I build software and ML systems: multimodal AI, computer vision, generative AI, and the infrastructure that runs them. Some of the work is research and experiments, some is plain engineering, from model architectures and inference pipelines to the applications around them.",
   email: "yukthapriyamasupalli@gmail.com",
   links: {
     github: "https://github.com/yukthapriya",
@@ -28,9 +28,9 @@ export const NAV = [
 export const ABOUT = {
   title: "A little about how I build.",
   paragraphs: [
-    "I'm a software engineer with a background in computer science and a strong interest in building intelligent systems that are reliable, measurable, and useful.",
-    "My work brings together machine learning, multimodal AI, computer vision, backend engineering, and systems infrastructure. I enjoy working across the stack—from understanding data and designing model architectures to implementing inference pipelines, evaluating system behavior, and building interfaces around them.",
-    "I'm particularly interested in trustworthy AI, uncertainty-aware learning, model evaluation, AI security, and efficient machine learning systems.",
+    "I'm a software engineer with a computer science background. What I care about most is building intelligent systems that hold up: you can measure them, and they're useful.",
+    "My work sits across machine learning, multimodal AI, computer vision, backend engineering and infrastructure. I like working the whole stack: understanding the data, designing the model, building the inference pipeline, checking how the system behaves, and then putting an interface on it.",
+    "Lately I've been focused on trustworthy AI: uncertainty-aware learning, model evaluation, AI security, and making ML systems efficient.",
   ],
   education: [
     {
@@ -63,7 +63,7 @@ export const DOMAINS: Domain[] = [
     id: "ai",
     label: "Artificial Intelligence",
     short: "AI",
-    blurb: "Systems that reason over text, images and audio, and are evaluated honestly.",
+    blurb: "Models that work across text, images and audio, and a habit of checking whether they actually work.",
     accent: "#a78bfa",
     items: [
       "Multimodal AI",
@@ -80,7 +80,7 @@ export const DOMAINS: Domain[] = [
     id: "mlsys",
     label: "Machine Learning Systems",
     short: "ML Systems",
-    blurb: "Training and serving models efficiently on real hardware.",
+    blurb: "Training and serving models on real hardware without wasting it.",
     accent: "#818cf8",
     items: [
       "PyTorch",
@@ -100,7 +100,7 @@ export const DOMAINS: Domain[] = [
     id: "cv",
     label: "Computer Vision",
     short: "Vision",
-    blurb: "From vision-language retrieval to real-time tracking.",
+    blurb: "Vision-language retrieval on one end, real-time tracking on the other.",
     accent: "#60a5fa",
     items: [
       "Vision Transformers",
@@ -115,7 +115,7 @@ export const DOMAINS: Domain[] = [
     id: "swe",
     label: "Software Engineering",
     short: "Engineering",
-    blurb: "Backends, interfaces and the glue that makes models usable.",
+    blurb: "Backends, frontends and the glue that makes a model usable.",
     accent: "#22d3ee",
     items: [
       "Python",
@@ -137,7 +137,7 @@ export const DOMAINS: Domain[] = [
     id: "cloud",
     label: "Cloud and Infrastructure",
     short: "Infrastructure",
-    blurb: "Where the work runs, scales and gets observed.",
+    blurb: "Where everything runs, scales and gets monitored.",
     accent: "#38bdf8",
     items: [
       "AWS",
@@ -180,7 +180,7 @@ export const PROJECTS: Project[] = [
     name: "Caliber",
     tagline: "ML Monitoring and Reliability Platform",
     description:
-      "A machine learning monitoring platform designed to make model behavior observable, evaluate prediction reliability, and support human review under distribution shifts.",
+      "A monitoring platform for ML models. It shows how a model is behaving, measures how reliable its predictions are, and sends uncertain cases to a person when the data shifts.",
     accent: "#818cf8",
     features: [
       "Prediction monitoring and model evaluation",
@@ -198,18 +198,18 @@ export const PROJECTS: Project[] = [
     ],
     details: {
       problem:
-        "A deployed model can degrade without any visible failure, and raw accuracy says little about which individual predictions can be trusted. Under distribution shift, confidence scores are often the first thing to become misleading.",
+        "A model can get worse in production without anything visibly breaking, and accuracy alone doesn't tell you which predictions to trust. When the data shifts, confidence scores are usually the first thing to go wrong.",
       architecture:
-        "Prediction events stream through Kafka into FastAPI services and are persisted in PostgreSQL. A React and TypeScript console receives live updates over WebSockets. Predictions the system is unsure about are routed to a reviewer queue, and every model version is tracked in a registry with lineage.",
+        "Prediction events go through Kafka to FastAPI services and into PostgreSQL. A React and TypeScript console gets live updates over WebSockets. Predictions the system is unsure about land in a reviewer queue, and every model version is tracked in a registry with its lineage.",
       decisions: [
-        "Treat reliability as a first-class output: calibration (ECE) and selective prediction (AURC) are reported next to accuracy.",
-        "Let the system abstain. Uncertain predictions are deferred to a human reviewer instead of being forced into an answer.",
-        "Use event streaming so ingestion stays decoupled from drift and evaluation analysis.",
+        "I report calibration (ECE) and selective prediction (AURC) next to accuracy, since those say whether a prediction can be trusted.",
+        "The system can abstain. Uncertain predictions go to a reviewer instead of being forced into an answer.",
+        "Kafka keeps ingestion separate from drift detection and evaluation, so neither blocks the other.",
       ],
       implementation:
-        "Python services expose the ingestion, evaluation and registry APIs. Kafka carries prediction events, PostgreSQL stores predictions, reviewer decisions and model lineage, and the TypeScript frontend renders live monitoring state over WebSockets.",
+        "FastAPI services handle ingestion, evaluation and the registry. Kafka carries prediction events, PostgreSQL stores predictions, reviewer decisions and model lineage, and the React frontend shows live state over WebSockets.",
       evaluation:
-        "Evaluated on calibration and selective prediction against a baseline: ECE 0.0437 versus 0.1669, and AURC 0.155 versus 0.288. Lower is better for both.",
+        "Compared against a baseline, ECE is 0.0437 versus 0.1669 and AURC is 0.155 versus 0.288. Lower is better for both.",
     },
   },
   {
@@ -218,7 +218,7 @@ export const PROJECTS: Project[] = [
     name: "JagCoach",
     tagline: "Multimodal AI Learning Platform",
     description:
-      "A multimodal learning platform that combines audio, video, and text to support interactive learning experiences and contextual feedback.",
+      "A learning platform that takes audio, video and text together and gives feedback based on context.",
     accent: "#22d3ee",
     features: [
       "Audio transcription using self-hosted Whisper",
@@ -232,16 +232,16 @@ export const PROJECTS: Project[] = [
     
     details: {
       problem:
-        "Feedback on spoken and recorded material is usually slow and detached from context. A learning tool needs to understand what was said, what was shown, and what material it relates to.",
+        "Feedback on spoken or recorded work is slow and usually ignores context. A learning tool needs to know what was said, what was shown, and what material it relates to.",
       architecture:
-        "Audio and video enter a processing layer. Speech is transcribed by a self-hosted Whisper service, and the transcript joins visual and textual signals. A retrieval step pulls relevant context before a model produces feedback. Each stage runs as its own inference service on cloud infrastructure.",
+        "Audio and video go through a processing layer. A self-hosted Whisper service transcribes the speech, and the transcript is combined with the visual and text signals. A retrieval step pulls in relevant context before the model writes feedback. Each stage runs as its own inference service in the cloud.",
       decisions: [
-        "Self-host Whisper so transcription is a service I control rather than an external dependency.",
-        "Keep inference services modular so models can be replaced or scaled independently.",
-        "Ground feedback with retrieval so responses are tied to the learner's own context.",
+        "Whisper is self-hosted, so transcription is a service I control.",
+        "Inference runs as separate services, so I can swap or scale a model without touching the rest.",
+        "Feedback goes through retrieval first, so it's tied to the learner's own material.",
       ],
       implementation:
-        "Python and PyTorch back the inference services, deployed on Google Cloud Platform. Retrieval-augmented generation connects transcripts and course context to the feedback model.",
+        "Python and PyTorch behind the inference services, deployed on Google Cloud Platform, with retrieval-augmented generation connecting transcripts and course context to the feedback model.",
     },
   },
   {
@@ -250,7 +250,7 @@ export const PROJECTS: Project[] = [
     name: "ARIA",
     tagline: "Research Intelligence Assistant",
     description:
-      "An AI-powered research assistant designed to help explore academic literature, retrieve relevant research, and work with scientific documents.",
+      "A research assistant for working with academic literature: find papers, read PDFs, ask questions, get answers with citations.",
     accent: "#a78bfa",
     features: [
       "Research paper discovery",
@@ -263,16 +263,16 @@ export const PROJECTS: Project[] = [
     repo: "ARIA-Research-Agent",
     details: {
       problem:
-        "Reading literature is slow, and general-purpose chat tools tend to answer without showing where a claim came from. Research work needs answers that stay attached to their sources.",
+        "Reading literature takes time, and general chat tools answer without showing where a claim came from. For research I want answers that point back to the source.",
       architecture:
-        "A Flask application searches arXiv, ingests PDFs, and extracts their text. Questions are answered by an LLM given the relevant passages, and responses carry citations back to the source documents.",
+        "A Flask app searches arXiv, downloads PDFs and extracts the text. An LLM answers questions using the relevant passages, and each response cites the documents it used.",
       decisions: [
-        "Make answers citation-aware so every claim can be traced to a paper.",
-        "Work with full PDFs rather than abstracts alone, so questions can be answered from the body of a paper.",
-        "Keep the workflow shaped around how research is actually done: discover, read, question, cite.",
+        "Answers carry citations, so any claim can be traced back to a paper.",
+        "It works from the full PDF, not just the abstract, so questions can be answered from the body of a paper.",
+        "The workflow follows how I actually research: find, read, ask, cite.",
       ],
       implementation:
-        "Python and Flask on the backend, arXiv for discovery, PDF text extraction for ingestion, and Claude Sonnet 4 for question answering over retrieved context.",
+        "Python and Flask, arXiv for discovery, PDF text extraction for ingestion, and Claude Sonnet 4 for answering over the retrieved context.",
     },
   },
   {
@@ -281,7 +281,7 @@ export const PROJECTS: Project[] = [
     name: "Perception Tracker",
     tagline: "Detection and multi-object tracking in C++",
     description:
-      "A computer vision tracking system that combines object detection and multi-object tracking to maintain consistent object identities across video frames.",
+      "A tracker that pairs object detection with multi-object tracking so each object keeps the same ID across video frames.",
     accent: "#60a5fa",
     features: [
       "YOLOv8 object detection",
@@ -299,18 +299,18 @@ export const PROJECTS: Project[] = [
     ],
     details: {
       problem:
-        "Detectors see each frame independently. Applications need the same object to keep the same identity through motion, overlap and brief disappearance.",
+        "A detector looks at each frame on its own. Applications need the same object to keep its identity through motion, overlap and short disappearances.",
       architecture:
-        "YOLOv8 detections come from ONNX Runtime inference. A Kalman filter predicts where each existing track should be in the next frame, and the Hungarian algorithm assigns detections to tracks by minimizing total matching cost.",
+        "YOLOv8 detections come from ONNX Runtime. A Kalman filter predicts where each existing track should be in the next frame, and the Hungarian algorithm matches detections to tracks by minimizing the total cost.",
       decisions: [
-        "Separate detection from tracking so the detector can change without touching the association logic.",
-        "Use a Kalman filter for motion prediction, which keeps identities stable through noisy or missing detections.",
-        "Export the model to ONNX and run it in C++ for a lightweight inference path.",
+        "Detection and tracking are separate, so I can change the detector without touching the association logic.",
+        "The Kalman filter keeps IDs stable when detections are noisy or missing.",
+        "The model is exported to ONNX and run from C++ for a lightweight inference path.",
       ],
       implementation:
-        "Written in C++17. ONNX Runtime executes the exported YOLOv8 model, and the tracker implements Kalman state estimation and optimal assignment between predicted tracks and new detections.",
+        "Written in C++17. ONNX Runtime runs the exported YOLOv8 model, and the tracker handles Kalman state estimation and optimal assignment between predicted tracks and new detections.",
       evaluation:
-        "Evaluated over 3,000 processed frames, reaching 88.3% MOTA and 0.908 MOTP.",
+        "Over 3,000 processed frames it reaches 88.3% MOTA and 0.908 MOTP.",
     },
   },
   {
@@ -319,7 +319,7 @@ export const PROJECTS: Project[] = [
     name: "Agentic AI Security",
     tagline: "Defensive techniques for LLM applications",
     description:
-      "An exploration of security and defensive techniques for LLM-powered applications, focusing on prompt injection, unsafe inputs, and guardrail-based protection.",
+      "My work on defending LLM applications: prompt injection, unsafe inputs, and guardrails.",
     accent: "#fb7185",
     features: [
       "Prompt injection defense",
@@ -332,18 +332,18 @@ export const PROJECTS: Project[] = [
     repo: "agentic-ai-chatbot-defense",
     details: {
       problem:
-        "LLM applications mix trusted instructions with untrusted text. Once a model can read documents or call tools, a crafted input can try to override its instructions.",
+        "LLM apps mix trusted instructions with untrusted text. Once a model reads documents or calls tools, a crafted input can try to override what it was told.",
       architecture:
-        "Defense is layered. Inputs are validated, screened for injection patterns, and passed through guardrails before they reach the model. The model's output is validated again before anything downstream acts on it.",
+        "The defense has layers. Inputs are validated, checked for injection patterns, and passed through guardrails before they reach the model. The output gets validated again before anything downstream acts on it.",
       decisions: [
-        "Defend in layers rather than relying on a single filter, since any one check can be bypassed.",
-        "Validate outputs as well as inputs, because an injection that succeeds shows up in what the model produces.",
-        "Test with adversarial inputs so each defense is measured against attacks.",
+        "Layers instead of one filter, since any single check can be bypassed.",
+        "Output is validated too, because a successful injection shows up in what the model produces.",
+        "Each defense is tested against adversarial inputs.",
       ],
       implementation:
-        "Python components for input and output validation, prompt injection defenses and guardrails, wrapped around LLM calls and exercised with adversarial test inputs.",
+        "Python components for input and output validation, prompt injection defenses and guardrails around the LLM calls, tested with adversarial inputs.",
       evaluation:
-        "Each defensive layer is exercised with adversarial test inputs, including prompt injection attempts and unsafe inputs.",
+        "Each layer is tested with adversarial inputs, including prompt injection attempts and unsafe inputs.",
     },
   },
   {
@@ -352,7 +352,7 @@ export const PROJECTS: Project[] = [
     name: "InterviewFlow",
     tagline: "Collaborative live-coding platform",
     description:
-      "A full-stack collaborative coding platform with authentication, persistent sessions, real-time editing and chat, and a pluggable code-execution layer.",
+      "A collaborative live-coding app with login, saved sessions, real-time editing and chat, and a swappable service for running code.",
     accent: "#fbbf24",
     features: [
       "JWT authentication",
@@ -366,17 +366,17 @@ export const PROJECTS: Project[] = [
     repo: "InterviewFlow",
     details: {
       problem:
-        "Working on code together needs low-latency shared state, a reliable notion of identity, and a safe way to run code that nobody has vetted.",
+        "Working on code together needs low-latency shared state, a reliable idea of who's who, and a safe way to run code nobody has reviewed.",
       architecture:
-        "A React and Vite frontend embeds the Monaco editor and talks to a Node.js and Express backend. REST endpoints handle authentication and session persistence through Prisma, while a Socket.io server places each session in its own room and broadcasts editor and chat events. Code runs through an executor adapter that forwards to a configured external service.",
+        "A React and Vite frontend with the Monaco editor talks to a Node.js and Express backend. REST endpoints handle login and saved sessions through Prisma, and a Socket.io server gives each session its own room for editor and chat events. Code runs through an adapter that calls an external execution service.",
       decisions: [
-        "Keep code execution outside the main process, behind a pluggable adapter (mock, public or self-hosted Piston, or Judge0), rather than sandboxing untrusted code inside the app.",
-        "Use JWT for stateless authentication and Prisma for explicit data modeling and migrations.",
-        "Start on SQLite for development while keeping the data layer easy to move to Postgres.",
-        "Support Docker and an nginx reverse proxy so a self-hosted executor can sit behind API-key enforcement.",
+        "Code execution stays outside the main process behind a swappable adapter (mock, public or self-hosted Piston, or Judge0). I didn't want to sandbox untrusted code inside the app itself.",
+        "JWT for authentication, Prisma for data modeling and migrations.",
+        "SQLite in development, with the data layer easy to move to Postgres.",
+        "Docker and an nginx reverse proxy are supported, so a self-hosted executor can sit behind an API key.",
       ],
       implementation:
-        "JavaScript across the stack. Socket.io rooms synchronize editor state and chat, Prisma migrations define the schema, and the execution adapter returns stdout and stderr to the session. Docker artifacts and developer scripts cover local setup.",
+        "JavaScript throughout. Socket.io rooms sync the editor and chat, Prisma migrations define the schema, and the adapter returns stdout and stderr to the session. Docker files and dev scripts cover local setup.",
     },
   },
 ];
@@ -401,7 +401,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)",
     title:
       "MedProbCLIP: Probabilistic Adaptation of Vision-Language Foundation Model for Reliable Radiograph-Report Retrieval",
-    focus: "Probabilistic vision-language learning, uncertainty-aware embeddings, and medical image-report retrieval.",
+    focus: "Probabilistic vision-language learning with uncertainty-aware embeddings, applied to retrieval between radiographs and their reports.",
     links: [
       { href: "https://arxiv.org/abs/2602.16019", label: "arXiv" },
       { href: "https://github.com/yukthapriya/MedProbCLIP--multimodal-medical-imaging-", label: "Code" },
@@ -412,7 +412,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: "Generative AI in Healthcare · Studies in Computational Intelligence, vol. 1245 · Springer, Cham",
     title: "Benchmarking Robustness of Contrastive Learning Models for Medical Image-Report Retrieval",
     authors: "Deanda, D., Masupalli, Y.P., Yang, J., Lee, Y., Cao, Z., Liang, G.",
-    focus: "Robustness and reliability of contrastive vision-language models under image corruption and occlusion.",
+    focus: "How well contrastive vision-language models hold up under image corruption and occlusion.",
     links: [{ href: "https://doi.org/10.1007/978-3-032-11999-5_15", label: "Springer · DOI" }],
   },
   {
@@ -420,14 +420,14 @@ export const PUBLICATIONS: Publication[] = [
     venue: "IEEE Pulse · vol. 17, no. 1, pp. 54–56, Jan.–Feb. 2026",
     title: "Uncertainty-Aware Vision–Language Learning Improves Chest X-Ray Retrieval",
     authors: "Elallaf, A., Masupalli, Y.P., Liang, G.",
-    focus: "Uncertainty-aware vision-language learning applied to chest X-ray retrieval.",
+    focus: "Uncertainty-aware vision-language learning for chest X-ray retrieval.",
     links: [{ href: "https://doi.org/10.1109/MPULS.2026.3659240", label: "IEEE · DOI" }],
   },
   {
     year: "2025",
     title:
       "Probabilistic Embedding for Enhancing Medical Imaging Model Trustworthiness Through Calibration via Gaussian Distribution",
-    focus: "Gaussian probabilistic embeddings used to calibrate medical imaging models.",
+    focus: "Using Gaussian probabilistic embeddings to calibrate medical imaging models.",
     links: [
       {
         href: "https://www.embs.org/pulse/articles/probabilistic-embedding-for-enhancing-medical-imaging-model-trustworthiness-through-calibration-via-gaussian-distribution/",
@@ -440,7 +440,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: "2024 IEEE International Conference on Big Data (BigData) · Washington, DC · pp. 4490–4496",
     title: "Improving Medical Imaging Model Calibration through Probabilistic Embedding",
     authors: "Han, B., Masupalli, Y.P., Xing, X., Liang, G.",
-    focus: "Improving the calibration of medical imaging models with probabilistic embeddings, for more reliable uncertainty estimates in medical image classification.",
+    focus: "Calibrating medical imaging models with probabilistic embeddings to get more reliable uncertainty estimates for image classification.",
     links: [{ href: "https://doi.org/10.1109/BigData62323.2024.10825661", label: "IEEE · DOI" }],
   },
 ];
@@ -449,7 +449,7 @@ export const FORTHCOMING = {
   artifact: {
     href: "https://zenodo.org/records/23792100",
     doi: "10.5281/zenodo.23792100",
-    text: "Research artifact on Zenodo: the audited RLVD source files (1,074 Rust files, 537 vulnerable/safe pairs), scripts for data-quality and similarity audits, model training (TF-IDF, static random forest, CodeBERT, GraphCodeBERT, hybrid), a four-condition input ablation, and a 155-pair RustXec-derived control benchmark.",
+    text: "The research artifact is on Zenodo: the audited RLVD source files (1,074 Rust files, 537 vulnerable/safe pairs), scripts for the data-quality and similarity audits, model training (TF-IDF, static random forest, CodeBERT, GraphCodeBERT, hybrid), a four-condition input ablation, and a 155-pair control benchmark derived from RustXec.",
   },
   code: [
     { href: "https://anonymous.4open.science/r/rust-vuln-dataset-6BB8/README.md", label: "Dataset (4open.science)" },
@@ -475,7 +475,7 @@ export const EXPERIENCE = [
     org: "Texas A&M University–San Antonio",
     period: "February 2026 – Present",
     summary:
-      "Research engineering work involving Rust vulnerability detection, static analysis, machine learning, LLVM IR, control-flow analysis, and dataset evaluation.",
+      "Research engineering on Rust vulnerability detection: static analysis, machine learning, LLVM IR, control-flow analysis and dataset evaluation.",
     tags: ["Rust", "Static analysis", "LLVM IR", "Control-flow analysis", "Machine learning"],
   },
   {
@@ -483,7 +483,7 @@ export const EXPERIENCE = [
     org: "Texas A&M University–San Antonio",
     period: "November 2024 – May 2025",
     summary:
-      "Worked on uncertainty-aware multimodal learning, medical image-report retrieval, distributed GPU training, and machine learning evaluation.",
+      "Research on uncertainty-aware multimodal learning and medical image-report retrieval, including distributed GPU training and ML evaluation.",
     tags: ["Multimodal learning", "Uncertainty", "Distributed GPU training", "Evaluation"],
   },
   {
@@ -491,7 +491,7 @@ export const EXPERIENCE = [
     org: "DigitalSoft AI Solutions",
     period: "July 2023 – June 2024",
     summary:
-      "Worked on Python, SQL, REST services, cloud infrastructure, data pipelines, LLM-based applications, knowledge graphs, and frontend development.",
+      "Python, SQL, REST services and cloud infrastructure, plus data pipelines, LLM-based applications, knowledge graphs and some frontend work.",
     tags: ["Python", "SQL", "REST", "Data pipelines", "LLM applications", "Knowledge graphs"],
   },
 ];
@@ -504,37 +504,37 @@ export const PIPELINES: Pipeline[] = [
     id: "multimodal",
     label: "Multimodal AI",
     accent: "#a78bfa",
-    intro: "From raw audio, images and text to evaluated, grounded answers.",
+    intro: "From raw audio, images and text to evaluated answers.",
     nodes: [
       {
         name: "Data ingestion",
         sub: "audio · video · image · text",
-        text: "Inputs from every modality enter through typed ingest services. Schemas and checksums are validated at the boundary so later stages can assume well-formed data.",
+        text: "Audio, video, images and text come in through typed ingest services. I validate schemas and checksums at the boundary so the later stages can assume clean input.",
       },
       {
         name: "Preprocessing",
         sub: "normalize · frame · tokenize",
-        text: "Each modality gets its own normalization: resampling and framing for audio, frame sampling and resizing for images and video, cleaning and tokenization for text.",
+        text: "Each modality gets its own treatment: resampling and framing for audio, frame sampling and resizing for images and video, cleaning and tokenizing for text.",
       },
       {
         name: "Embedding generation",
         sub: "shared representation space",
-        text: "Encoders map each modality into a shared space. In vision-language retrieval this is a contrastive dual encoder, and probabilistic variants output a distribution (mean and variance) rather than a single point.",
+        text: "Encoders map every modality into one shared space. For vision-language retrieval that's a contrastive dual encoder, and in the probabilistic version each embedding is a distribution (mean and variance) instead of a single point.",
       },
       {
         name: "Retrieval",
         sub: "nearest-neighbour search",
-        text: "Similarity search over the embedding index returns candidate matches. Embedding uncertainty can be used to down-weight ambiguous matches.",
+        text: "Nearest-neighbor search over the embedding index. The uncertainty in an embedding can be used to down-weight ambiguous matches.",
       },
       {
         name: "Inference",
         sub: "modular model services",
-        text: "Retrieved context conditions a generator or classifier. Running each model as its own service lets it be swapped or scaled without touching the rest of the pipeline.",
+        text: "The retrieved context feeds a generator or classifier. Each model runs as its own service, so it can be swapped or scaled on its own.",
       },
       {
         name: "Evaluation",
         sub: "recall · calibration · robustness",
-        text: "Retrieval recall, calibration error, selective-prediction curves, and robustness under corruption and occlusion. A pipeline is only as credible as what it is measured on.",
+        text: "Recall for retrieval, calibration error, selective-prediction curves, and robustness under corruption and occlusion. The pipeline is only as credible as what it's measured on.",
       },
     ],
   },
@@ -547,27 +547,27 @@ export const PIPELINES: Pipeline[] = [
       {
         name: "Data loading",
         sub: "sharded · prefetched",
-        text: "A distributed sampler gives every rank a distinct slice of the dataset each epoch, and background workers prefetch batches so the GPUs are not left waiting on I/O.",
+        text: "A distributed sampler gives each rank its own slice of the data every epoch. Background workers prefetch batches so the GPUs aren't waiting on I/O.",
       },
       {
         name: "GPU workers",
         sub: "one process per GPU",
-        text: "Each rank owns one device, with its own seed and local batch. On HPC clusters these processes are launched and placed by Slurm.",
+        text: "One process per GPU, each with its own device, seed and local batch. On HPC clusters Slurm launches and places them.",
       },
       {
         name: "FSDP / DeepSpeed",
         sub: "sharded state",
-        text: "Parameters, gradients and optimizer state are sharded across ranks (FSDP full-shard, DeepSpeed ZeRO), so a model larger than one GPU's memory can be trained. Mixed precision cuts memory further.",
+        text: "Parameters, gradients and optimizer state are sharded across ranks (FSDP full-shard, DeepSpeed ZeRO), so a model bigger than one GPU's memory can still train. Mixed precision saves more.",
       },
       {
         name: "NCCL communication",
         sub: "all-gather · reduce-scatter",
-        text: "Parameter shards are all-gathered before compute and gradients are reduce-scattered after it, over NVLink or InfiniBand. Overlapping communication with computation is the main lever for throughput.",
+        text: "Shards are all-gathered before compute and gradients are reduce-scattered afterward, over NVLink or InfiniBand. Overlapping that communication with compute matters most for throughput.",
       },
       {
         name: "Checkpointing",
         sub: "resumable state",
-        text: "Sharded checkpoints are written periodically, including optimizer and RNG state, so a preempted job resumes from where it stopped instead of restarting.",
+        text: "Sharded checkpoints are written regularly, with optimizer and RNG state, so a preempted job picks up where it stopped.",
       },
     ],
   },
@@ -580,32 +580,32 @@ export const PIPELINES: Pipeline[] = [
       {
         name: "Input",
         sub: "untrusted text",
-        text: "User messages, retrieved documents and tool results all arrive as text, and the model cannot inherently tell which parts are instructions and which are data.",
+        text: "User messages, retrieved documents and tool results all arrive as text, and the model can't reliably tell instructions from data.",
       },
       {
         name: "Validation",
         sub: "shape · length · encoding",
-        text: "Cheap, deterministic checks come first: size limits, encoding normalization, schema checks, and allow-lists for the fields that must be structured.",
+        text: "The cheap, deterministic checks go first: size limits, encoding normalization, schema checks, and allow-lists for fields that have to be structured.",
       },
       {
         name: "Prompt injection detection",
         sub: "override · hijack · indirect",
-        text: "Screens for attempts to override instructions, hijack a role, or hide commands inside retrieved content, using pattern rules and classifier signals. Detection is probabilistic, so it is never the only layer.",
+        text: "Looks for attempts to override instructions, hijack a role, or hide commands in retrieved content, using pattern rules and classifier signals. Detection is probabilistic, so it's never the only layer.",
       },
       {
         name: "Guardrails",
         sub: "policy · scope",
-        text: "A policy layer constrains what the model is allowed to do: instruction hierarchy, limited tool permissions, and refusal of requests outside the application's scope.",
+        text: "A policy layer limits what the model may do: instruction hierarchy, narrow tool permissions, and refusing requests outside the app's scope.",
       },
       {
         name: "Model",
         sub: "LLM",
-        text: "The model runs with the narrowest context and permissions the task needs, so a successful injection has as little to act on as possible.",
+        text: "The model gets the least context and permission the task needs, so a successful injection has little to work with.",
       },
       {
         name: "Output validation",
         sub: "schema · leakage · policy",
-        text: "Model output is checked before anything downstream acts on it: schema conformance, leaked secrets or personal data, and policy violations. A successful injection usually shows up here.",
+        text: "Output is checked before anything downstream acts on it: schema, leaked secrets or personal data, policy violations. A successful injection usually shows up here.",
       },
     ],
   },
@@ -618,32 +618,32 @@ export const PIPELINES: Pipeline[] = [
       {
         name: "Rust source",
         sub: "crates · functions",
-        text: "Code is collected at function or crate granularity. Provenance such as project and commit is kept so splits can be made without related code on both sides.",
+        text: "Code is collected at function or crate level, and I keep provenance (project, commit) so train and test splits don't share related code.",
       },
       {
         name: "AST / static analysis",
         sub: "syntax · unsafe · lints",
-        text: "Parsing yields a syntax tree for structural features, such as unsafe blocks. Static analyzers provide a baseline signal and a point of comparison for learned models.",
+        text: "Parsing gives a syntax tree for structural features such as unsafe blocks. Static analyzers give a baseline to compare the learned models against.",
       },
       {
         name: "LLVM IR",
         sub: "control-flow graphs",
-        text: "Compiling to LLVM Intermediate Representation exposes lower-level behavior and the control-flow graph that source text hides.",
+        text: "Compiling to LLVM IR exposes lower-level behavior and the control-flow graph, which the source text hides.",
       },
       {
         name: "Graph features",
         sub: "CFG · embeddings",
-        text: "Graph structure from the control flow, combined with code embeddings, becomes the input representation for learning.",
+        text: "Control-flow graph structure plus code embeddings become the input to the model.",
       },
       {
         name: "ML classifier",
         sub: "vulnerable / not",
-        text: "A classifier is trained over graph and embedding features to flag likely vulnerable code.",
+        text: "A classifier trained on the graph and embedding features flags likely vulnerable code.",
       },
       {
         name: "Evaluation",
         sub: "leakage-aware",
-        text: "Evaluation checks for leakage between train and test, such as duplicated or near-duplicate code, and examines dataset quality, so reported scores reflect generalization rather than memorization.",
+        text: "I check for leakage between train and test, like duplicate or near-duplicate code, and look at dataset quality, so the scores reflect generalization and not memorization.",
       },
     ],
   },
