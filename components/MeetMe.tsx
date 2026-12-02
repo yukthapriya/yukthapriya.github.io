@@ -338,13 +338,13 @@ export default function MeetMe() {
       <div className="container-x">
         <SectionHead
           index="◦"
-          eyebrow="Multimodal intro"
+          eyebrow="Intro"
           title={
             <span id="talk-title">
               Meet me, <span className="serif-i text-violet-300">out loud.</span>
             </span>
           }
-          sub="Hear me introduce myself, or ask a question by voice or text. The answers are written from what's on this site and everything runs in your browser."
+          sub="Hear me introduce myself, or ask a question by voice or text."
         />
 
         <Reveal>
