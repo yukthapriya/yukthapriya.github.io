@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
-const PALETTE = ["#6366f1", "#3b82f6", "#8b5cf6", "#22d3ee"].map((c) => new THREE.Color(c));
+const PALETTE = ["#ff6a3a", "#f2c14e", "#5fbfa5", "#ffb08f"].map((c) => new THREE.Color(c));
 
 function mulberry32(seed: number) {
   let a = seed;
@@ -90,8 +90,8 @@ const coreFrag = /* glsl */ `
   varying vec3 vN; varying vec3 vV;
   void main() {
     float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.2);
-    vec3 a = vec3(0.39, 0.40, 0.95);
-    vec3 b = vec3(0.13, 0.83, 0.93);
+    vec3 a = vec3(1.0, 0.42, 0.23);
+    vec3 b = vec3(0.95, 0.76, 0.31);
     vec3 c = mix(a, b, 0.5 + 0.5 * sin(uTime * 0.6));
     gl_FragColor = vec4(c * (0.25 + f * 1.3), 0.18 + f * 0.75);
   }
@@ -135,10 +135,10 @@ function Core({ shared }: { shared: Shared }) {
   return (
     <group ref={g}>
       <lineSegments ref={outer} geometry={edgesA}>
-        <lineBasicMaterial color="#8b9cff" transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} />
+        <lineBasicMaterial color="#ffa57d" transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} />
       </lineSegments>
       <lineSegments ref={mid} geometry={edgesB}>
-        <lineBasicMaterial color="#22d3ee" transparent opacity={0.22} blending={THREE.AdditiveBlending} depthWrite={false} />
+        <lineBasicMaterial color="#5fbfa5" transparent opacity={0.22} blending={THREE.AdditiveBlending} depthWrite={false} />
       </lineSegments>
       <mesh ref={inner} material={mat}>
         <icosahedronGeometry args={[0.72, 3]} />
@@ -210,7 +210,7 @@ function Graph({ shared }: { shared: Shared }) {
       dir: rnd() > 0.5 ? 1 : -1,
     }));
     for (let i = 0; i < P; i++) {
-      sCol.set([0.55, 0.9, 1], i * 3);
+      sCol.set([1, 0.82, 0.6], i * 3);
       sSize[i] = 0.7 + rnd() * 0.5;
     }
     return { pos, edges, nPos, nCol, nSize, lPos, lCol, sPos, sCol, sSize, st };

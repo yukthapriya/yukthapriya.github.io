@@ -71,12 +71,12 @@ export default function Domains() {
               <svg viewBox={`0 0 ${W} ${H}`} className="h-full w-full" role="group" aria-label="Domain graph">
                 <defs>
                   <radialGradient id="cg">
-                    <stop offset="0" stopColor="#6366f1" stopOpacity=".5" />
-                    <stop offset="1" stopColor="#6366f1" stopOpacity="0" />
+                    <stop offset="0" stopColor="#ff6a3a" stopOpacity=".5" />
+                    <stop offset="1" stopColor="#ff6a3a" stopOpacity="0" />
                   </radialGradient>
                 </defs>
                 {[70, 130, 190].map((r) => (
-                  <circle key={r} cx={CX} cy={CY} r={r} fill="none" stroke="rgba(148,163,255,.08)" strokeDasharray="2 6" />
+                  <circle key={r} cx={CX} cy={CY} r={r} fill="none" stroke="rgba(240,205,175,.08)" strokeDasharray="2 6" />
                 ))}
                 <circle cx={CX} cy={CY} r="70" fill="url(#cg)" />
                 {nodes.map((n) => (
@@ -102,7 +102,7 @@ export default function Domains() {
                       y1={A.y}
                       x2={B.x}
                       y2={B.y}
-                      stroke={hot ? "#a5b4fc" : "#6366f1"}
+                      stroke={hot ? "#ffb08f" : "#ff6a3a"}
                       strokeOpacity={hot ? 0.7 : 0.2}
                       className={hot ? "dash-flow" : ""}
                       style={{ transition: "stroke-opacity .3s" }}
@@ -113,10 +113,10 @@ export default function Domains() {
                 <g>
                   <polygon
                     points={`${CX},${CY - 22} ${CX + 19},${CY - 11} ${CX + 19},${CY + 11} ${CX},${CY + 22} ${CX - 19},${CY + 11} ${CX - 19},${CY - 11}`}
-                    fill="rgba(99,102,241,.25)"
-                    stroke="#a5b4fc"
+                    fill="rgba(255,106,58,.25)"
+                    stroke="#ffb08f"
                   />
-                  <text x={CX} y={CY + 44} textAnchor="middle" fill="#64748b" fontSize="9" letterSpacing="3" fontFamily="var(--font-mono)">
+                  <text x={CX} y={CY + 44} textAnchor="middle" fill="#7d756a" fontSize="9" letterSpacing="3" fontFamily="var(--font-mono)">
                     SYSTEMS
                   </text>
                 </g>
@@ -148,12 +148,12 @@ export default function Domains() {
                         <circle r="26" fill="none" stroke={n.accent} strokeOpacity=".5" style={{ transformBox: "fill-box", transformOrigin: "center", animation: "pulseRing 2.2s ease-out infinite" }} />
                       )}
                       <circle r="34" fill="transparent" />
-                      <circle r={on ? 15 : 11} fill="#080c1c" stroke={n.accent} strokeWidth={on ? 2 : 1.2} style={{ transition: "all .3s" }} />
+                      <circle r={on ? 15 : 11} fill="#120e0c" stroke={n.accent} strokeWidth={on ? 2 : 1.2} style={{ transition: "all .3s" }} />
                       <circle r={on ? 6 : 3.5} fill={n.accent} style={{ transition: "all .3s" }} />
                       <text
                         y={n.y > CY ? 36 : -26}
                         textAnchor="middle"
-                        fill={on || hoverId === n.id ? "#fff" : "#94a3b8"}
+                        fill={on || hoverId === n.id ? "#fff" : "#a39a8d"}
                         fontSize="13"
                         fontWeight="500"
                         style={{ transition: "fill .3s" }}

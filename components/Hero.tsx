@@ -48,7 +48,7 @@ export default function Hero() {
           >
             {PROFILE.headline[0]}
             <br />
-            <span className="serif-i bg-gradient-to-r from-indigo-300 via-violet-300 to-cyan-300 bg-clip-text text-transparent">
+            <span className="serif-i bg-gradient-to-r from-indigo-300 via-violet-300 to-violet-300 bg-clip-text text-transparent">
               {PROFILE.headline[1]}
             </span>
           </motion.p>

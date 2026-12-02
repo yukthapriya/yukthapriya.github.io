@@ -43,8 +43,8 @@ export default function Playground() {
                   onClick={() => choose(p.id)}
                   className="shrink-0 rounded-full border px-4 py-2.5 text-[13.5px] transition-all duration-300"
                   style={{
-                    borderColor: on ? p.accent : "rgba(148,163,255,.2)",
-                    color: on ? "#fff" : "#94a3b8",
+                    borderColor: on ? p.accent : "rgba(240,205,175,.2)",
+                    color: on ? "#fff" : "#a39a8d",
                     background: on ? `${p.accent}22` : "transparent",
                   }}
                 >
@@ -71,8 +71,8 @@ export default function Playground() {
                       aria-pressed={on}
                       className="relative w-full rounded-xl border px-4 py-3.5 text-left transition-all duration-300 lg:min-h-[96px] lg:flex-1"
                       style={{
-                        borderColor: on ? pipe.accent : "rgba(148,163,255,.18)",
-                        background: on ? `${pipe.accent}1c` : "rgba(8,12,28,.6)",
+                        borderColor: on ? pipe.accent : "rgba(240,205,175,.18)",
+                        background: on ? `${pipe.accent}1c` : "rgba(18,14,12,.6)",
                         boxShadow: on ? `0 0 30px -8px ${pipe.accent}88` : "none",
                       }}
                     >

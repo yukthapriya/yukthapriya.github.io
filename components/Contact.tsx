@@ -38,7 +38,7 @@ export default function Contact() {
           </p>
           <h2 id="contact-title" className="text-[clamp(2.4rem,7vw,5.6rem)] font-semibold leading-[1.0] tracking-[-0.04em]">
             Let&apos;s build{" "}
-            <span className="serif-i bg-gradient-to-r from-indigo-300 via-violet-300 to-cyan-300 bg-clip-text text-transparent">
+            <span className="serif-i bg-gradient-to-r from-indigo-300 via-violet-300 to-violet-300 bg-clip-text text-transparent">
               something meaningful.
             </span>
           </h2>
@@ -59,7 +59,7 @@ export default function Contact() {
               </a>
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">
-              <a href={GMAIL} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ background: "rgba(99,102,241,.35)" }}>
+              <a href={GMAIL} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ background: "rgba(255,106,58,.35)" }}>
                 <Mail size={16} /> Send an email
               </a>
               <button onClick={copy} className="btn-ghost" aria-live="polite">

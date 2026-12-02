@@ -36,7 +36,7 @@ export default function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        solid ? "bg-[#04050b]/70 backdrop-blur-xl border-b hairline" : "border-b border-transparent"
+        solid ? "bg-[#0b0908]/70 backdrop-blur-xl border-b hairline" : "border-b border-transparent"
       }`}
     >
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-[1180px] items-center justify-between px-5 md:px-10">
@@ -69,7 +69,7 @@ export default function Nav() {
       </nav>
       <div className="absolute bottom-0 left-0 h-px w-full bg-transparent">
         <div
-          className="h-px origin-left bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-300"
+          className="h-px origin-left bg-gradient-to-r from-indigo-400 via-violet-400 to-violet-300"
           style={{ transform: `scaleX(${progress})` }}
         />
       </div>
@@ -79,7 +79,7 @@ export default function Nav() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="lg:hidden bg-[#04050b]/95 backdrop-blur-xl border-b hairline px-5 pb-5"
+            className="lg:hidden bg-[#0b0908]/95 backdrop-blur-xl border-b hairline px-5 pb-5"
           >
             {NAV.map((n) => (
               <li key={n.id}>

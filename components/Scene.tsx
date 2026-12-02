@@ -24,13 +24,13 @@ function Fallback() {
     <div className="absolute inset-0 flex items-center justify-center lg:justify-end lg:pr-[8vw] opacity-70">
       <svg viewBox="0 0 400 300" className="w-[min(90vw,620px)]" role="presentation">
         {edges.map(([a, b], i) => (
-          <line key={i} x1={pts[a][0]} y1={pts[a][1]} x2={pts[b][0]} y2={pts[b][1]} stroke="#6366f1" strokeOpacity="0.45" />
+          <line key={i} x1={pts[a][0]} y1={pts[a][1]} x2={pts[b][0]} y2={pts[b][1]} stroke="#ff6a3a" strokeOpacity="0.45" />
         ))}
         {pts.map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 3.5 : 2.2} fill={i % 2 ? "#22d3ee" : "#8b9cff"} />
+          <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 3.5 : 2.2} fill={i % 2 ? "#5fbfa5" : "#ffa57d"} />
         ))}
-        <polygon points="200,100 245,125 245,175 200,200 155,175 155,125" fill="none" stroke="#8b9cff" strokeOpacity="0.7" />
-        <polygon points="200,125 222,138 222,162 200,175 178,162 178,138" fill="#6366f1" fillOpacity="0.25" stroke="#22d3ee" strokeOpacity="0.8" />
+        <polygon points="200,100 245,125 245,175 200,200 155,175 155,125" fill="none" stroke="#ffa57d" strokeOpacity="0.7" />
+        <polygon points="200,125 222,138 222,162 200,175 178,162 178,138" fill="#ff6a3a" fillOpacity="0.25" stroke="#5fbfa5" strokeOpacity="0.8" />
       </svg>
     </div>
   );

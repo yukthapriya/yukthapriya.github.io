@@ -87,10 +87,10 @@ export default function Research() {
         <Reveal className="mt-14">
           <article
             className="relative overflow-hidden rounded-[18px] border border-dashed border-cyan-300/30 p-6 md:p-10"
-            style={{ background: "linear-gradient(135deg, rgba(34,211,238,.07), rgba(99,102,241,.05) 60%, transparent)" }}
+            style={{ background: "linear-gradient(135deg, rgba(95,191,165,.07), rgba(255,106,58,.05) 60%, transparent)" }}
             aria-labelledby="forthcoming-title"
           >
-            <p className="eyebrow flex items-center gap-2" style={{ color: "#67e8f9" }}>
+            <p className="eyebrow flex items-center gap-2" style={{ color: "#8ad8c2" }}>
               <Hourglass size={14} /> Forthcoming
             </p>
             <p className="mt-4 font-mono text-[12px] uppercase tracking-[0.14em] text-cyan-200/80">{FORTHCOMING.venue}</p>

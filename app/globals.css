@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
-  --bg: #04050b;
-  --fg: #e8eaf6;
-  --muted: #8b91b0;
-  --line: rgba(148, 163, 255, 0.14);
+  --bg: #0b0908;
+  --fg: #f3ede3;
+  --muted: #a39a8d;
+  --line: rgba(240,205,175, 0.14);
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--bg); }
@@ -22,23 +22,23 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-::selection { background: rgba(99, 102, 241, 0.45); color: #fff; }
+::selection { background: rgba(255,106,58, 0.45); color: #fff; }
 
 /* atmosphere: soft gradient pools + fine grid over the whole page */
 body::before {
   content: "";
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background:
-    radial-gradient(60vw 50vh at 85% 8%, rgba(99, 102, 241, 0.16), transparent 70%),
-    radial-gradient(50vw 50vh at 5% 55%, rgba(139, 92, 246, 0.10), transparent 70%),
-    radial-gradient(50vw 40vh at 70% 100%, rgba(34, 211, 238, 0.08), transparent 70%);
+    radial-gradient(60vw 50vh at 85% 8%, rgba(255,106,58, 0.16), transparent 70%),
+    radial-gradient(50vw 50vh at 5% 55%, rgba(224,168,46, 0.10), transparent 70%),
+    radial-gradient(50vw 40vh at 70% 100%, rgba(95,191,165, 0.08), transparent 70%);
 }
 body::after {
   content: "";
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background-image:
-    linear-gradient(to right, rgba(148, 163, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(240,205,175, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240,205,175, 0.045) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 78%);
   -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 78%);
@@ -50,14 +50,14 @@ body::after {
 
 .eyebrow {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: #818cf8;
+  font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: #ff8a5b;
 }
 .h2 { font-size: clamp(2rem, 4.6vw, 3.6rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 600; }
 .serif-i { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
 .lead { color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
 
 .glass {
-  background: linear-gradient(180deg, rgba(20, 26, 56, 0.55), rgba(10, 14, 32, 0.55));
+  background: linear-gradient(180deg, rgba(38,29,24, 0.55), rgba(20,15,12, 0.55));
   border: 1px solid var(--line);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-radius: 18px;
@@ -67,14 +67,14 @@ body::after {
 .btn-ghost {
   display: inline-flex; align-items: center; gap: .6rem;
   padding: .8rem 1.1rem; border-radius: 999px;
-  border: 1px solid rgba(148, 163, 255, .28);
-  background: rgba(14, 18, 42, .55); backdrop-filter: blur(10px);
-  font-size: .9rem; color: #e8eaf6;
+  border: 1px solid rgba(240,205,175, .28);
+  background: rgba(28,21,17, .55); backdrop-filter: blur(10px);
+  font-size: .9rem; color: #f3ede3;
   transition: border-color .25s, background .25s, transform .25s;
 }
-.btn-ghost:hover { border-color: rgba(165, 180, 252, .8); background: rgba(40, 48, 110, .45); transform: translateY(-1px); }
+.btn-ghost:hover { border-color: rgba(255,176,143, .8); background: rgba(120,52,28, .45); transform: translateY(-1px); }
 .btn-ghost:focus-visible, a:focus-visible, button:focus-visible {
-  outline: 2px solid #a5b4fc; outline-offset: 3px; border-radius: 8px;
+  outline: 2px solid #ffb08f; outline-offset: 3px; border-radius: 8px;
 }
 
 /* ---------- animations (all disabled under reduced motion) ---------- */
@@ -103,4 +103,4 @@ body::after {
 
 /* custom scrollbar for inner panes */
 .thin-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
-.thin-scroll::-webkit-scrollbar-thumb { background: rgba(129, 140, 248, .3); border-radius: 6px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: rgba(255,138,91, .3); border-radius: 6px; }

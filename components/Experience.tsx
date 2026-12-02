@@ -34,8 +34,8 @@ export default function Experience() {
                       </p>
                       <div className="relative pl-8 md:pl-10">
                         <span
-                          className={`absolute left-0 top-[26px] h-[15px] w-[15px] rounded-full border-2 bg-[#04050b] transition-all duration-300 md:-left-[20px] ${
-                            on ? "border-indigo-300 shadow-[0_0_0_5px_rgba(129,140,248,.18)]" : "border-slate-600"
+                          className={`absolute left-0 top-[26px] h-[15px] w-[15px] rounded-full border-2 bg-[#0b0908] transition-all duration-300 md:-left-[20px] ${
+                            on ? "border-indigo-300 shadow-[0_0_0_5px_rgba(255,138,91,.18)]" : "border-slate-600"
                           }`}
                           style={{ marginLeft: 0 }}
                         />

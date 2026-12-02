@@ -31,7 +31,7 @@ export default function About() {
             </Reveal>
             <Reveal delay={0.1}>
               <h3 className="eyebrow mb-2 mt-12">{ABOUT.workTitle}</h3>
-              <ul className="divide-y divide-[rgba(148,163,255,0.14)]">
+              <ul className="divide-y divide-[rgba(240,205,175,0.14)]">
                 {ABOUT.work.map((w) => (
                   <li key={w.title} className="grid gap-1 py-5 sm:grid-cols-[190px_1fr] sm:gap-6">
                     <h4 className="text-[15px] font-medium text-white">{w.title}</h4>
@@ -47,12 +47,12 @@ export default function About() {
             <div ref={ref} className="relative pl-8">
               <div className="absolute bottom-1 left-[5px] top-1 w-px bg-slate-700/50" />
               <motion.div
-                className="absolute left-[5px] top-1 w-px bg-gradient-to-b from-indigo-300 to-cyan-300"
+                className="absolute left-[5px] top-1 w-px bg-gradient-to-b from-indigo-300 to-violet-300"
                 style={{ height: reduce ? "100%" : h }}
               />
               {ABOUT.education.map((e) => (
                 <div key={e.school} className="group relative pb-12 last:pb-0">
-                  <span className="absolute -left-8 top-1.5 grid h-[11px] w-[11px] place-items-center rounded-full border border-indigo-300 bg-[#04050b] transition-all duration-300 group-hover:scale-125 group-hover:bg-indigo-300" />
+                  <span className="absolute -left-8 top-1.5 grid h-[11px] w-[11px] place-items-center rounded-full border border-indigo-300 bg-[#0b0908] transition-all duration-300 group-hover:scale-125 group-hover:bg-indigo-300" />
                   <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-indigo-300/80">{e.period}</p>
                   <h4 className="mt-2 text-lg font-medium text-white">{e.school}</h4>
                   <p className="mt-1 text-slate-400">{e.degree}</p>

@@ -68,7 +68,7 @@ export const DOMAINS: Domain[] = [
     label: "Artificial Intelligence",
     short: "AI",
     blurb: "Models that work across text, images and audio, and a habit of checking whether they actually work.",
-    accent: "#a78bfa",
+    accent: "#f2c14e",
     items: [
       "Multimodal AI",
       "Generative AI",
@@ -85,7 +85,7 @@ export const DOMAINS: Domain[] = [
     label: "Machine Learning Systems",
     short: "ML Systems",
     blurb: "Training and serving models on real hardware without wasting it.",
-    accent: "#818cf8",
+    accent: "#ff8a5b",
     items: [
       "PyTorch",
       "Distributed Training",
@@ -105,7 +105,7 @@ export const DOMAINS: Domain[] = [
     label: "Computer Vision",
     short: "Vision",
     blurb: "Vision-language retrieval on one end, real-time tracking on the other.",
-    accent: "#60a5fa",
+    accent: "#7fa9d9",
     items: [
       "Vision Transformers",
       "Image-Text Retrieval",
@@ -120,7 +120,7 @@ export const DOMAINS: Domain[] = [
     label: "Software Engineering",
     short: "Engineering",
     blurb: "Backends, frontends and the glue that makes a model usable.",
-    accent: "#22d3ee",
+    accent: "#5fbfa5",
     items: [
       "Python",
       "C++",
@@ -142,7 +142,7 @@ export const DOMAINS: Domain[] = [
     label: "Cloud and Infrastructure",
     short: "Infrastructure",
     blurb: "Where everything runs, scales and gets monitored.",
-    accent: "#38bdf8",
+    accent: "#d8c3a0",
     items: [
       "AWS",
       "Google Cloud Platform",
@@ -185,7 +185,7 @@ export const PROJECTS: Project[] = [
     tagline: "ML Monitoring and Reliability Platform",
     description:
       "A monitoring platform for ML models. It shows how a model is behaving, measures how reliable its predictions are, and sends uncertain cases to a person when the data shifts.",
-    accent: "#818cf8",
+    accent: "#ff8a5b",
     features: [
       "Prediction monitoring and model evaluation",
       "Drift detection",
@@ -223,7 +223,7 @@ export const PROJECTS: Project[] = [
     tagline: "Multimodal AI Learning Platform",
     description:
       "A learning platform that takes audio, video and text together and gives feedback based on context.",
-    accent: "#22d3ee",
+    accent: "#5fbfa5",
     features: [
       "Audio transcription using self-hosted Whisper",
       "Audio and video processing",
@@ -255,7 +255,7 @@ export const PROJECTS: Project[] = [
     tagline: "Research Intelligence Assistant",
     description:
       "A research assistant for working with academic literature: find papers, read PDFs, ask questions, get answers with citations.",
-    accent: "#a78bfa",
+    accent: "#f2c14e",
     features: [
       "Research paper discovery",
       "PDF processing",
@@ -286,7 +286,7 @@ export const PROJECTS: Project[] = [
     tagline: "Detection and multi-object tracking in C++",
     description:
       "A tracker that pairs object detection with multi-object tracking so each object keeps the same ID across video frames.",
-    accent: "#60a5fa",
+    accent: "#7fa9d9",
     features: [
       "YOLOv8 object detection",
       "ONNX inference",
@@ -324,7 +324,7 @@ export const PROJECTS: Project[] = [
     tagline: "Defensive techniques for LLM applications",
     description:
       "My work on defending LLM applications: prompt injection, unsafe inputs, and guardrails.",
-    accent: "#fb7185",
+    accent: "#ef6f6c",
     features: [
       "Prompt injection defense",
       "Input and output validation",
@@ -357,7 +357,7 @@ export const PROJECTS: Project[] = [
     tagline: "Collaborative live-coding platform",
     description:
       "A collaborative live-coding app with login, saved sessions, real-time editing and chat, and a swappable service for running code.",
-    accent: "#fbbf24",
+    accent: "#b5c970",
     features: [
       "JWT authentication",
       "Persistent sessions with Prisma migrations",
@@ -507,7 +507,7 @@ export const PIPELINES: Pipeline[] = [
   {
     id: "multimodal",
     label: "Multimodal AI",
-    accent: "#a78bfa",
+    accent: "#f2c14e",
     intro: "From raw audio, images and text to evaluated answers.",
     nodes: [
       {
@@ -545,7 +545,7 @@ export const PIPELINES: Pipeline[] = [
   {
     id: "training",
     label: "Distributed training",
-    accent: "#818cf8",
+    accent: "#ff8a5b",
     intro: "Keeping many GPUs busy on one model.",
     nodes: [
       {
@@ -578,7 +578,7 @@ export const PIPELINES: Pipeline[] = [
   {
     id: "security",
     label: "AI security",
-    accent: "#fb7185",
+    accent: "#ef6f6c",
     intro: "Layered defense around an LLM that reads untrusted text.",
     nodes: [
       {
@@ -616,7 +616,7 @@ export const PIPELINES: Pipeline[] = [
   {
     id: "rust",
     label: "Rust vulnerability analysis",
-    accent: "#22d3ee",
+    accent: "#5fbfa5",
     intro: "Learning from program structure, and auditing the benchmark itself.",
     nodes: [
       {
