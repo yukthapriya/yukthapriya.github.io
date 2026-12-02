@@ -395,11 +395,6 @@ export type Publication = {
 export const SCHOLAR = PROFILE.links.scholar;
 export const RESEARCHGATE = PROFILE.links.researchgate;
 
-const PROFILES: Link[] = [
-  { href: SCHOLAR, label: "Google Scholar" },
-  { href: RESEARCHGATE, label: "ResearchGate" },
-];
-
 export const PUBLICATIONS: Publication[] = [
   {
     year: "2026",
@@ -422,24 +417,31 @@ export const PUBLICATIONS: Publication[] = [
   },
   {
     year: "2026",
-    venue: "IEEE Pulse",
+    venue: "IEEE Pulse · vol. 17, no. 1, pp. 54–56, Jan.–Feb. 2026",
     title: "Uncertainty-Aware Vision–Language Learning Improves Chest X-Ray Retrieval",
+    authors: "Elallaf, A., Masupalli, Y.P., Liang, G.",
     focus: "Uncertainty-aware vision-language learning applied to chest X-ray retrieval.",
-    links: PROFILES,
+    links: [{ href: "https://doi.org/10.1109/MPULS.2026.3659240", label: "IEEE · DOI" }],
   },
   {
     year: "2025",
     title:
       "Probabilistic Embedding for Enhancing Medical Imaging Model Trustworthiness Through Calibration via Gaussian Distribution",
     focus: "Gaussian probabilistic embeddings used to calibrate medical imaging models.",
-    links: PROFILES,
+    links: [
+      {
+        href: "https://www.embs.org/pulse/articles/probabilistic-embedding-for-enhancing-medical-imaging-model-trustworthiness-through-calibration-via-gaussian-distribution/",
+        label: "IEEE EMBS Pulse",
+      },
+    ],
   },
   {
     year: "2024",
-    venue: "IEEE International Conference on Big Data",
+    venue: "2024 IEEE International Conference on Big Data (BigData) · Washington, DC · pp. 4490–4496",
     title: "Improving Medical Imaging Model Calibration through Probabilistic Embedding",
-    focus: "Improving the calibration of medical imaging models with probabilistic embeddings.",
-    links: PROFILES,
+    authors: "Han, B., Masupalli, Y.P., Xing, X., Liang, G.",
+    focus: "Improving the calibration of medical imaging models with probabilistic embeddings, for more reliable uncertainty estimates in medical image classification.",
+    links: [{ href: "https://doi.org/10.1109/BigData62323.2024.10825661", label: "IEEE · DOI" }],
   },
 ];
 
