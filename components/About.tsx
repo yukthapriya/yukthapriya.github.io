@@ -31,6 +31,23 @@ export default function About() {
                 <p className={i === 0 ? "text-xl leading-relaxed text-slate-100 md:text-2xl md:leading-[1.5]" : "lead"}>{p}</p>
               </Reveal>
             ))}
+            <Reveal delay={0.3}>
+              <div className="grid gap-4 pt-4 sm:grid-cols-2">
+                {ABOUT.practice.map((b) => (
+                  <div key={b.title} className="glass p-6">
+                    <h3 className="eyebrow mb-4">{b.title}</h3>
+                    <ul className="space-y-2.5">
+                      {b.items.map((it) => (
+                        <li key={it} className="flex gap-3 text-[14px] leading-snug text-slate-300">
+                          <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-indigo-300" />
+                          {it}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
 
           <Reveal delay={0.1}>

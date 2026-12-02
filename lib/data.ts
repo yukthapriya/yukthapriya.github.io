@@ -28,9 +28,19 @@ export const NAV = [
 export const ABOUT = {
   title: "A little about how I build.",
   paragraphs: [
-    "I'm a software engineer with a computer science background. What I care about most is building intelligent systems that hold up: you can measure them, and they're useful.",
-    "My work sits across machine learning, multimodal AI, computer vision, backend engineering and infrastructure. I like working the whole stack: understanding the data, designing the model, building the inference pipeline, checking how the system behaves, and then putting an interface on it.",
-    "Lately I've been focused on trustworthy AI: uncertainty-aware learning, model evaluation, AI security, and making ML systems efficient.",
+    "I'm a software engineer who works where machine learning meets real software. I want a model to be more than a good number in a notebook: it should run, it should be measurable, and it should be something you can trust.",
+    "I've worked on both sides. In development and research I prototype architectures, run experiments and train on multi-GPU clusters. In production I've built services, data pipelines and LLM-based applications on cloud infrastructure, along with the less glamorous parts: schemas, APIs and deployment.",
+    "These days most of my time goes to trustworthy AI: uncertainty-aware learning, evaluation, AI security and efficient ML systems. The question I keep coming back to is how you know a model is right, and what the system should do when it isn't sure.",
+  ],
+  practice: [
+    {
+      title: "In development",
+      items: ["Model architectures and experiments", "Multi-GPU training with FSDP, DeepSpeed and NCCL", "Evaluation: calibration, robustness, leakage audits", "Prototypes like Caliber, ARIA and Perception Tracker"],
+    },
+    {
+      title: "In production",
+      items: ["Python, SQL and REST services", "Data pipelines and cloud infrastructure", "LLM-based applications and knowledge graphs", "Frontends in React and Angular"],
+    },
   ],
   education: [
     {
