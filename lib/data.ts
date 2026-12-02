@@ -452,6 +452,7 @@ export const FORTHCOMING = {
     text: "Research artifact on Zenodo: the audited RLVD source files (1,074 Rust files, 537 vulnerable/safe pairs), scripts for data-quality and similarity audits, model training (TF-IDF, static random forest, CodeBERT, GraphCodeBERT, hybrid), a four-condition input ablation, and a 155-pair RustXec-derived control benchmark.",
   },
   code: [
+    { href: "https://anonymous.4open.science/r/rust-vuln-dataset-6BB8/README.md", label: "Dataset (4open.science)" },
     { href: "https://github.com/yukthapriya/rust-vuln-benchmark-leakage", label: "Benchmark leakage audit" },
     { href: "https://github.com/yukthapriya/Rust-vuln-detector-ML-and-Static-Analysis", label: "Detector: ML + static analysis" },
   ],
