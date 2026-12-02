@@ -1,10 +1,27 @@
 "use client";
 
 import { ArrowUpRight, Hourglass } from "lucide-react";
-import { FORTHCOMING, PUBLICATIONS, SCHOLAR, SCHOLAR_METRICS } from "@/lib/data";
+import { FORTHCOMING, PUBLICATIONS, RESEARCHGATE, SCHOLAR } from "@/lib/data";
 import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
-import { ScholarIcon } from "./Icons";
+import { ResearchGateIcon, ScholarIcon } from "./Icons";
+
+function Authors({ text }: { text: string }) {
+  const parts = text.split(/(Masupalli, Y\.P\.)/);
+  return (
+    <p className="mt-3 text-[13.5px] leading-relaxed text-slate-400">
+      {parts.map((t, i) =>
+        t === "Masupalli, Y.P." ? (
+          <strong key={i} className="font-semibold text-slate-100">
+            {t}
+          </strong>
+        ) : (
+          <span key={i}>{t}</span>
+        )
+      )}
+    </p>
+  );
+}
 
 export default function Research() {
   return (
@@ -21,26 +38,12 @@ export default function Research() {
           sub="Exploring uncertainty, multimodal representation learning, robustness, and machine learning reliability."
         />
 
-        <Reveal className="mb-14 grid gap-px overflow-hidden rounded-2xl border hairline bg-[rgba(148,163,255,0.14)] sm:grid-cols-[repeat(3,1fr)_1.4fr]">
-          {SCHOLAR_METRICS.map((m) => (
-            <div key={m.label} className="bg-[#070a18] px-6 py-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">{m.label}</p>
-              <p className="mt-2 text-4xl font-semibold tracking-tight text-white">{m.value}</p>
-            </div>
-          ))}
-          <a
-            href={SCHOLAR}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center justify-between gap-4 bg-[#0b1022] px-6 py-6 transition-colors hover:bg-indigo-500/10"
-          >
-            <span>
-              <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-300">
-                <ScholarIcon size={14} /> Google Scholar
-              </span>
-              <span className="mt-2 block text-[13px] text-slate-400">Metrics as listed on my public profile</span>
-            </span>
-            <ArrowUpRight className="shrink-0 text-indigo-300 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <Reveal className="mb-12 flex flex-wrap gap-3">
+          <a href={SCHOLAR} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+            <ScholarIcon size={16} /> Google Scholar <ArrowUpRight size={15} />
+          </a>
+          <a href={RESEARCHGATE} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+            <ResearchGateIcon size={16} /> ResearchGate <ArrowUpRight size={15} />
           </a>
         </Reveal>
 
@@ -53,33 +56,27 @@ export default function Research() {
                     <p className="text-4xl font-semibold tracking-tight text-slate-100 md:text-5xl">{p.year}</p>
                   </div>
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-indigo-300/90">{p.venue}</p>
+                    {p.venue && (
+                      <p className="font-mono text-[11px] uppercase leading-relaxed tracking-[0.16em] text-indigo-300/90">{p.venue}</p>
+                    )}
                     <h3 className="mt-3 text-[1.15rem] font-medium leading-snug text-white md:text-[1.3rem]">{p.title}</h3>
+                    {p.authors && <Authors text={p.authors} />}
                     <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-slate-400">{p.focus}</p>
                   </div>
                   <div className="flex flex-wrap gap-2 md:flex-col md:items-stretch">
-                    <a
-                      href={p.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${p.title} — ${p.linkLabel}`}
-                      className="btn-ghost justify-between whitespace-nowrap"
-                    >
-                      {p.linkLabel}
-                      <ArrowUpRight size={15} />
-                    </a>
-                    {p.code && (
+                    {p.links.map((l) => (
                       <a
-                        href={p.code.href}
+                        key={l.href}
+                        href={l.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${p.title} — code on GitHub`}
+                        aria-label={`${p.title} — ${l.label}`}
                         className="btn-ghost justify-between whitespace-nowrap"
                       >
-                        {p.code.label}
+                        {l.label}
                         <ArrowUpRight size={15} />
                       </a>
-                    )}
+                    ))}
                   </div>
                 </article>
               </Reveal>
@@ -108,8 +105,15 @@ export default function Research() {
                 </li>
               ))}
             </ul>
-            <h4 className="mt-8 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">Related code</h4>
-            <ul className="mt-4 flex flex-wrap gap-3">
+
+            <h4 className="mt-8 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">Research artifact</h4>
+            <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-slate-300">{FORTHCOMING.artifact.text}</p>
+            <ul className="mt-5 flex flex-wrap gap-3">
+              <li>
+                <a href={FORTHCOMING.artifact.href} target="_blank" rel="noopener noreferrer" className="btn-ghost text-[13px]">
+                  Zenodo · DOI {FORTHCOMING.artifact.doi} <ArrowUpRight size={14} />
+                </a>
+              </li>
               {FORTHCOMING.code.map((c) => (
                 <li key={c.href}>
                   <a href={c.href} target="_blank" rel="noopener noreferrer" className="btn-ghost text-[13px]">

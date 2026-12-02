@@ -9,6 +9,7 @@ export const PROFILE = {
     github: "https://github.com/yukthapriya",
     linkedin: "https://www.linkedin.com/in/yukthapriya/",
     scholar: "https://scholar.google.com/citations?user=UkX-bOYAAAAJ",
+    researchgate: "https://www.researchgate.net/profile/Yuktha-Priya-Masupalli/research",
   },
   githubUser: "yukthapriya",
 };
@@ -168,7 +169,7 @@ export type Project = {
     architecture: string;
     decisions: string[];
     implementation: string;
-    evaluation: string;
+    evaluation?: string;
   };
 };
 
@@ -241,8 +242,6 @@ export const PROJECTS: Project[] = [
       ],
       implementation:
         "Python and PyTorch back the inference services, deployed on Google Cloud Platform. Retrieval-augmented generation connects transcripts and course context to the feedback model.",
-      evaluation:
-        "No benchmark numbers are published for this project, so none are shown here.",
     },
   },
   {
@@ -274,8 +273,6 @@ export const PROJECTS: Project[] = [
       ],
       implementation:
         "Python and Flask on the backend, arXiv for discovery, PDF text extraction for ingestion, and Claude Sonnet 4 for question answering over retrieved context.",
-      evaluation:
-        "No benchmark numbers are published for this project, so none are shown here.",
     },
   },
   {
@@ -346,23 +343,62 @@ export const PROJECTS: Project[] = [
       implementation:
         "Python components for input and output validation, prompt injection defenses and guardrails, wrapped around LLM calls and exercised with adversarial test inputs.",
       evaluation:
-        "Assessed through adversarial input testing. No benchmark numbers are published for this project, so none are shown here.",
+        "Each defensive layer is exercised with adversarial test inputs, including prompt injection attempts and unsafe inputs.",
+    },
+  },
+  {
+    id: "interviewflow",
+    n: "06",
+    name: "InterviewFlow",
+    tagline: "Collaborative live-coding platform",
+    description:
+      "A full-stack collaborative coding platform with authentication, persistent sessions, real-time editing and chat, and a pluggable code-execution layer.",
+    accent: "#fbbf24",
+    features: [
+      "JWT authentication",
+      "Persistent sessions with Prisma migrations",
+      "Real-time collaborative editing with Monaco and Socket.io",
+      "In-session chat",
+      "Local video preview and a WebRTC signaling foundation",
+      "Pluggable code execution (mock, Piston, Judge0)",
+    ],
+    tech: ["React", "Vite", "Node.js", "Express", "Socket.io", "Monaco Editor", "Prisma", "JWT", "Docker", "nginx"],
+    repo: "InterviewFlow",
+    details: {
+      problem:
+        "Working on code together needs low-latency shared state, a reliable notion of identity, and a safe way to run code that nobody has vetted.",
+      architecture:
+        "A React and Vite frontend embeds the Monaco editor and talks to a Node.js and Express backend. REST endpoints handle authentication and session persistence through Prisma, while a Socket.io server places each session in its own room and broadcasts editor and chat events. Code runs through an executor adapter that forwards to a configured external service.",
+      decisions: [
+        "Keep code execution outside the main process, behind a pluggable adapter (mock, public or self-hosted Piston, or Judge0), rather than sandboxing untrusted code inside the app.",
+        "Use JWT for stateless authentication and Prisma for explicit data modeling and migrations.",
+        "Start on SQLite for development while keeping the data layer easy to move to Postgres.",
+        "Support Docker and an nginx reverse proxy so a self-hosted executor can sit behind API-key enforcement.",
+      ],
+      implementation:
+        "JavaScript across the stack. Socket.io rooms synchronize editor state and chat, Prisma migrations define the schema, and the execution adapter returns stdout and stderr to the session. Docker artifacts and developer scripts cover local setup.",
     },
   },
 ];
 
+export type Link = { href: string; label: string };
+
 export type Publication = {
-  code?: { href: string; label: string };
   year: string;
-  venue: string;
+  venue?: string;
   title: string;
+  authors?: string;
   focus: string;
-  href: string;
-  linkLabel: string;
-  verified: boolean;
+  links: Link[];
 };
 
 export const SCHOLAR = PROFILE.links.scholar;
+export const RESEARCHGATE = PROFILE.links.researchgate;
+
+const PROFILES: Link[] = [
+  { href: SCHOLAR, label: "Google Scholar" },
+  { href: RESEARCHGATE, label: "ResearchGate" },
+];
 
 export const PUBLICATIONS: Publication[] = [
   {
@@ -371,51 +407,48 @@ export const PUBLICATIONS: Publication[] = [
     title:
       "MedProbCLIP: Probabilistic Adaptation of Vision-Language Foundation Model for Reliable Radiograph-Report Retrieval",
     focus: "Probabilistic vision-language learning, uncertainty-aware embeddings, and medical image-report retrieval.",
-    href: "https://arxiv.org/abs/2602.16019",
-    code: { href: "https://github.com/yukthapriya/MedProbCLIP--multimodal-medical-imaging-", label: "Code" },
-    linkLabel: "arXiv",
-    verified: true,
+    links: [
+      { href: "https://arxiv.org/abs/2602.16019", label: "arXiv" },
+      { href: "https://github.com/yukthapriya/MedProbCLIP--multimodal-medical-imaging-", label: "Code" },
+    ],
+  },
+  {
+    year: "2026",
+    venue: "Generative AI in Healthcare · Studies in Computational Intelligence, vol. 1245 · Springer, Cham",
+    title: "Benchmarking Robustness of Contrastive Learning Models for Medical Image-Report Retrieval",
+    authors: "Deanda, D., Masupalli, Y.P., Yang, J., Lee, Y., Cao, Z., Liang, G.",
+    focus: "Robustness and reliability of contrastive vision-language models under image corruption and occlusion.",
+    links: [{ href: "https://doi.org/10.1007/978-3-032-11999-5_15", label: "Springer · DOI" }],
   },
   {
     year: "2026",
     venue: "IEEE Pulse",
     title: "Uncertainty-Aware Vision–Language Learning Improves Chest X-Ray Retrieval",
     focus: "Uncertainty-aware vision-language learning applied to chest X-ray retrieval.",
-    href: SCHOLAR,
-    linkLabel: "Google Scholar",
-    verified: false,
+    links: PROFILES,
   },
   {
     year: "2025",
-    venue: "AAAI 2025 Workshop",
-    title: "Benchmarking Robustness of Contrastive Learning Models for Medical Image-Report Retrieval",
-    focus: "Robustness and reliability of contrastive vision-language models under image corruption and occlusion.",
-    href: SCHOLAR,
-    linkLabel: "Google Scholar",
-    verified: false,
-  },
-  {
-    year: "2025",
-    venue: "Research paper",
     title:
       "Probabilistic Embedding for Enhancing Medical Imaging Model Trustworthiness Through Calibration via Gaussian Distribution",
     focus: "Gaussian probabilistic embeddings used to calibrate medical imaging models.",
-    href: SCHOLAR,
-    linkLabel: "Google Scholar",
-    verified: false,
+    links: PROFILES,
   },
   {
     year: "2024",
     venue: "IEEE International Conference on Big Data",
     title: "Improving Medical Imaging Model Calibration through Probabilistic Embedding",
     focus: "Improving the calibration of medical imaging models with probabilistic embeddings.",
-    href: SCHOLAR,
-    linkLabel: "Google Scholar",
-    verified: false,
+    links: PROFILES,
   },
 ];
 
 export const FORTHCOMING = {
+  artifact: {
+    href: "https://zenodo.org/records/23792100",
+    doi: "10.5281/zenodo.23792100",
+    text: "Research artifact on Zenodo: the audited RLVD source files (1,074 Rust files, 537 vulnerable/safe pairs), scripts for data-quality and similarity audits, model training (TF-IDF, static random forest, CodeBERT, GraphCodeBERT, hybrid), a four-condition input ablation, and a 155-pair RustXec-derived control benchmark.",
+  },
   code: [
     { href: "https://github.com/yukthapriya/rust-vuln-benchmark-leakage", label: "Benchmark leakage audit" },
     { href: "https://github.com/yukthapriya/Rust-vuln-detector-ML-and-Static-Analysis", label: "Detector: ML + static analysis" },
@@ -432,12 +465,6 @@ export const FORTHCOMING = {
     "Evaluation methodology",
   ],
 };
-
-export const SCHOLAR_METRICS = [
-  { label: "Citations", value: "11" },
-  { label: "h-index", value: "2" },
-  { label: "i10-index", value: "0" },
-];
 
 export const EXPERIENCE = [
   {
@@ -624,7 +651,7 @@ export const SELECTED_REPOS = [
   "Caliber",
   "perception-tracker",
   "ARIA-Research-Agent",
+  "InterviewFlow",
   "rust-vuln-benchmark-leakage",
   "uncertainty-aware-kv-cache-routing",
-  "Rust-vuln-detector-ML-and-Static-Analysis",
 ];

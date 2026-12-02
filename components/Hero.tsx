@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
 import { PROFILE } from "@/lib/data";
-import { GitHubIcon, LinkedInIcon, ScholarIcon } from "./Icons";
+import { GitHubIcon, LinkedInIcon, ResearchGateIcon, ScholarIcon } from "./Icons";
 
 const CTAS = [
   { href: "#projects", label: "Explore Engineering", n: "01" },
@@ -15,6 +15,7 @@ const SOCIALS = [
   { href: PROFILE.links.github, label: "GitHub", Icon: GitHubIcon },
   { href: PROFILE.links.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
   { href: PROFILE.links.scholar, label: "Google Scholar", Icon: ScholarIcon },
+  { href: PROFILE.links.researchgate, label: "ResearchGate", Icon: ResearchGateIcon },
 ];
 
 export default function Hero() {
@@ -103,10 +104,9 @@ export default function Hero() {
 
       <a
         href="#about"
-        aria-label="Scroll to About"
-        className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 sm:flex"
+        aria-label="Go to About"
+        className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 sm:flex"
       >
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-slate-500">Scroll</span>
         <span className="relative block h-10 w-px overflow-hidden bg-slate-700/60">
           <span className="absolute inset-x-0 top-0 h-full bg-gradient-to-b from-transparent via-indigo-300 to-transparent [animation:scrollCue_2.2s_ease-in-out_infinite]" />
         </span>

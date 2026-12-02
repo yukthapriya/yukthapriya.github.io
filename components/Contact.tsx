@@ -4,13 +4,16 @@ import { useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { PROFILE } from "@/lib/data";
 import Reveal from "./Reveal";
-import { GitHubIcon, LinkedInIcon, ScholarIcon } from "./Icons";
+import { GitHubIcon, LinkedInIcon, ResearchGateIcon, ScholarIcon } from "./Icons";
 
 const LINKS = [
   { label: "GitHub", href: PROFILE.links.github, sub: "github.com/yukthapriya", Icon: GitHubIcon },
   { label: "LinkedIn", href: PROFILE.links.linkedin, sub: "in/yukthapriya", Icon: LinkedInIcon },
-  { label: "Google Scholar", href: PROFILE.links.scholar, sub: "Publications and citations", Icon: ScholarIcon },
+  { label: "Google Scholar", href: PROFILE.links.scholar, sub: "Publications", Icon: ScholarIcon },
+  { label: "ResearchGate", href: PROFILE.links.researchgate, sub: "Research profile", Icon: ResearchGateIcon },
 ];
+
+const GMAIL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}`;
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -20,7 +23,7 @@ export default function Contact() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = `mailto:${PROFILE.email}`;
+      window.open(GMAIL, "_blank", "noopener,noreferrer");
     }
   };
 
@@ -56,7 +59,7 @@ export default function Contact() {
               </a>
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">
-              <a href={`mailto:${PROFILE.email}`} className="btn-ghost" style={{ background: "rgba(99,102,241,.35)" }}>
+              <a href={GMAIL} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ background: "rgba(99,102,241,.35)" }}>
                 <Mail size={16} /> Send an email
               </a>
               <button onClick={copy} className="btn-ghost" aria-live="polite">
@@ -65,7 +68,7 @@ export default function Contact() {
               </button>
             </div>
           </div>
-          <ul className="mt-4 grid gap-4 md:grid-cols-3">
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {LINKS.map(({ label, href, sub, Icon }) => (
               <li key={label}>
                 <a

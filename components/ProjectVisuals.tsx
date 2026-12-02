@@ -169,10 +169,51 @@ export function SecurityVisual({ c }: { c: string }) {
   );
 }
 
+export function InterviewFlowVisual({ c }: { c: string }) {
+  const lines = [[0, 120], [1, 80], [1, 150], [2, 100], [0, 60], [1, 130], [2, 90]];
+  return (
+    <svg viewBox="0 0 480 320" className="h-full w-full" role="img" aria-label="Shared code editor with two cursors, chat and run output">
+      <rect x="26" y="40" width="290" height="190" rx="8" fill="rgba(251,191,36,.04)" stroke={c} strokeOpacity=".35" />
+      <g fill="#475569">
+        <circle cx="42" cy="54" r="3" /><circle cx="54" cy="54" r="3" /><circle cx="66" cy="54" r="3" />
+      </g>
+      <g transform="translate(44 76)">
+        {lines.map(([ind, w], i) => (
+          <g key={i} transform={`translate(0 ${i * 20})`}>
+            <text x="-10" y="9" fontFamily={mono} fontSize="8" fill="#475569">{i + 1}</text>
+            <rect x={14 + ind * 16} width={w} height="8" rx="4" fill={i % 3 === 1 ? c : "#334155"} fillOpacity={i % 3 === 1 ? 0.55 : 0.9} />
+          </g>
+        ))}
+        <g style={{ animation: "drift2 6s ease-in-out infinite" }}>
+          <rect x="150" y="38" width="2" height="12" fill="#22d3ee" />
+          <rect x="152" y="26" width="30" height="11" rx="2" fill="#22d3ee" />
+          <text x="156" y="35" fontFamily={mono} fontSize="7" fill="#04050b" fontWeight="700">guest</text>
+        </g>
+        <g style={{ animation: "drift1 7s ease-in-out infinite" }}>
+          <rect x="110" y="98" width="2" height="12" fill={c} />
+          <rect x="112" y="86" width="22" height="11" rx="2" fill={c} />
+          <text x="116" y="95" fontFamily={mono} fontSize="7" fill="#04050b" fontWeight="700">host</text>
+        </g>
+      </g>
+      <rect x="334" y="40" width="120" height="190" rx="8" fill="rgba(251,191,36,.04)" stroke={c} strokeOpacity=".35" />
+      <text x="346" y="58" fontFamily={mono} fontSize="8" fill="#64748b" letterSpacing="2">CHAT</text>
+      {[0, 1, 2].map((i) => (
+        <rect key={i} x={i % 2 ? 372 : 346} y={70 + i * 34} width="70" height="22" rx="8" fill={i % 2 ? "rgba(251,191,36,.25)" : "#1e293b"} />
+      ))}
+      <rect x="26" y="244" width="428" height="48" rx="8" fill="#05060d" stroke="rgba(148,163,255,.2)" />
+      <text x="40" y="264" fontFamily={mono} fontSize="9" fill={c}>$ run</text>
+      <text x="40" y="280" fontFamily={mono} fontSize="9" fill="#94a3b8">stdout ▸ executed by external service</text>
+      <path className="dash-flow" d="M171 230 V244" stroke={c} strokeOpacity=".7" />
+      <text x="26" y="30" fontFamily={mono} fontSize="9" fill="#64748b" letterSpacing="2">SOCKET.IO ROOM · MONACO</text>
+    </svg>
+  );
+}
+
 export const VISUALS: Record<string, (p: { c: string }) => JSX.Element> = {
   caliber: CaliberVisual,
   jagcoach: JagCoachVisual,
   aria: AriaVisual,
   tracker: TrackerVisual,
   security: SecurityVisual,
+  interviewflow: InterviewFlowVisual,
 };

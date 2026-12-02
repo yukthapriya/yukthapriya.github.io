@@ -36,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       "https://github.com/yukthapriya",
       "https://www.linkedin.com/in/yukthapriya/",
       "https://scholar.google.com/citations?user=UkX-bOYAAAAJ",
+      "https://www.researchgate.net/profile/Yuktha-Priya-Masupalli",
     ],
     alumniOf: [
       { "@type": "CollegeOrUniversity", name: "Texas A&M University–San Antonio" },

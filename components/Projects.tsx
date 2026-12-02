@@ -60,7 +60,7 @@ function ProjectPanel({ p, i }: { p: Project; i: number }) {
   const repoUrl = p.repo ? `${PROFILE.links.github}/${p.repo}` : null;
   const live = p.repo ? repos.find((r) => r.name === p.repo) : undefined;
   const repoHref = repoUrl ?? PROFILE.links.github;
-  const repoLabel = p.repo ? "View repository" : "GitHub profile";
+  const repoLabel = "View repository";
   const flip = i % 2 === 1;
   const panelId = `details-${p.id}`;
 
@@ -121,11 +121,13 @@ function ProjectPanel({ p, i }: { p: Project; i: number }) {
                 {open ? "Hide details" : "Project details"}
                 <ChevronDown size={16} className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
               </button>
-              <a href={repoHref} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-                <GitHubIcon size={16} />
-                {repoLabel}
-                <ArrowUpRight size={15} />
-              </a>
+              {repoUrl && (
+                <a href={repoHref} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+                  <GitHubIcon size={16} />
+                  {repoLabel}
+                  <ArrowUpRight size={15} />
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -157,7 +159,7 @@ function ProjectPanel({ p, i }: { p: Project; i: number }) {
                 </Detail>
                 <div className="space-y-8">
                   <Detail title="Implementation" accent={p.accent}>{p.details.implementation}</Detail>
-                  <Detail title="Evaluation" accent={p.accent}>{p.details.evaluation}</Detail>
+                  {p.details.evaluation && <Detail title="Evaluation" accent={p.accent}>{p.details.evaluation}</Detail>}
                 </div>
                 <Detail title="Technologies" accent={p.accent}>
                   <div className="flex flex-wrap gap-2">
@@ -168,8 +170,8 @@ function ProjectPanel({ p, i }: { p: Project; i: number }) {
                     ))}
                   </div>
                 </Detail>
-                <Detail title="GitHub repository" accent={p.accent}>
-                  {repoUrl ? (
+                {repoUrl && (
+                  <Detail title="GitHub repository" accent={p.accent}>
                     <span className="block space-y-2">
                       <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-slate-100 underline decoration-slate-600 underline-offset-4 hover:decoration-white">
                         {repoUrl.replace("https://", "")} <ArrowUpRight size={14} />
@@ -180,16 +182,8 @@ function ProjectPanel({ p, i }: { p: Project; i: number }) {
                         </span>
                       )}
                     </span>
-                  ) : (
-                    <span>
-                      No public repository for this project is listed on my{" "}
-                      <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" className="text-slate-100 underline decoration-slate-600 underline-offset-4 hover:decoration-white">
-                        GitHub profile
-                      </a>{" "}
-                      yet.
-                    </span>
-                  )}
-                </Detail>
+                  </Detail>
+                )}
               </div>
             </motion.div>
           )}
@@ -222,7 +216,7 @@ export default function Projects() {
               Systems I&apos;ve built, <span className="serif-i text-indigo-200">end to end.</span>
             </span>
           }
-          sub="Five projects across ML reliability, multimodal learning, research tooling, perception, and AI security. Open any project for the problem, architecture and decisions behind it."
+          sub="Six projects across ML reliability, multimodal learning, research tooling, perception, AI security, and real-time collaboration. Open any project for the problem, architecture and decisions behind it."
         />
         <div className="space-y-8 md:space-y-12">
           {PROJECTS.map((p, i) => (

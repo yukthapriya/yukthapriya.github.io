@@ -20,3 +20,11 @@ export function ScholarIcon({ size = 18 }: { size?: number }) {
     </svg>
   );
 }
+export function ResearchGateIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="21" height="21" rx="4" stroke="currentColor" strokeWidth="1.6" />
+      <text x="12" y="16" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="currentColor" fontFamily="ui-sans-serif, system-ui">RG</text>
+    </svg>
+  );
+}
