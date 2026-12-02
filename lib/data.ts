@@ -660,6 +660,6 @@ export const SELECTED_REPOS = [
   "perception-tracker",
   "ARIA-Research-Agent",
   "InterviewFlow",
-  "rust-vuln-benchmark-leakage",
+  "clore",
   "uncertainty-aware-kv-cache-routing",
 ];
