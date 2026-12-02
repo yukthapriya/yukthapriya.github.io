@@ -27,20 +27,14 @@ export const NAV = [
 
 export const ABOUT = {
   title: "A little about how I build.",
-  paragraphs: [
-    "I'm a software engineer who works where machine learning meets real software. I want a model to be more than a good number in a notebook: it should run, it should be measurable, and it should be something you can trust.",
-    "I've worked on both sides. In development and research I prototype architectures, run experiments and train on multi-GPU clusters. In production I've built services, data pipelines and LLM-based applications on cloud infrastructure, along with the less glamorous parts: schemas, APIs and deployment.",
-    "These days most of my time goes to trustworthy AI: uncertainty-aware learning, evaluation, AI security and efficient ML systems. The question I keep coming back to is how you know a model is right, and what the system should do when it isn't sure.",
-  ],
-  practice: [
-    {
-      title: "In development",
-      items: ["Model architectures and experiments", "Multi-GPU training with FSDP, DeepSpeed and NCCL", "Evaluation: calibration, robustness, leakage audits", "Prototypes like Caliber, ARIA and Perception Tracker"],
-    },
-    {
-      title: "In production",
-      items: ["Python, SQL and REST services", "Data pipelines and cloud infrastructure", "LLM-based applications and knowledge graphs", "Frontends in React and Angular"],
-    },
+  lead: "I'm an AI engineer and full-stack developer. I like owning the whole thing: training the model, building the service around it, and shipping the interface people use.",
+  workTitle: "What I work on",
+  work: [
+    { title: "Machine learning and computer vision", text: "Vision-language models, contrastive learning, representation learning and model evaluation. My research on reliable medical image retrieval is published at WACV 2026, IEEE BigData 2024, and in Springer's Generative AI in Healthcare." },
+    { title: "LLMs and agents", text: "Multi-agent pipelines, structured LLM outputs, retrieval over documents, and LLM-powered product features." },
+    { title: "ML infrastructure", text: "Inference serving with vLLM, request routing, containerized deployment, and Rust for performance-critical code." },
+    { title: "Generative AI", text: "Diffusion-based image generation and virtual try-on, served behind fault-tolerant APIs." },
+    { title: "Full-stack engineering", text: "Customer-facing Angular apps in industry, plus REST and real-time backends in Node.js and Flask." },
   ],
   education: [
     {

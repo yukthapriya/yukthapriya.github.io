@@ -25,28 +25,20 @@ export default function About() {
           }
         />
         <div className="grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-          <div className="space-y-6">
-            {ABOUT.paragraphs.map((p, i) => (
-              <Reveal key={i} delay={i * 0.08}>
-                <p className={i === 0 ? "text-xl leading-relaxed text-slate-100 md:text-2xl md:leading-[1.5]" : "lead"}>{p}</p>
-              </Reveal>
-            ))}
-            <Reveal delay={0.3}>
-              <div className="grid gap-4 pt-4 sm:grid-cols-2">
-                {ABOUT.practice.map((b) => (
-                  <div key={b.title} className="glass p-6">
-                    <h3 className="eyebrow mb-4">{b.title}</h3>
-                    <ul className="space-y-2.5">
-                      {b.items.map((it) => (
-                        <li key={it} className="flex gap-3 text-[14px] leading-snug text-slate-300">
-                          <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-indigo-300" />
-                          {it}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+          <div>
+            <Reveal>
+              <p className="text-xl leading-relaxed text-slate-100 md:text-2xl md:leading-[1.5]">{ABOUT.lead}</p>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <h3 className="eyebrow mb-2 mt-12">{ABOUT.workTitle}</h3>
+              <ul className="divide-y divide-[rgba(148,163,255,0.14)]">
+                {ABOUT.work.map((w) => (
+                  <li key={w.title} className="grid gap-1 py-5 sm:grid-cols-[190px_1fr] sm:gap-6">
+                    <h4 className="text-[15px] font-medium text-white">{w.title}</h4>
+                    <p className="text-[14.5px] leading-relaxed text-slate-400">{w.text}</p>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </Reveal>
           </div>
 
