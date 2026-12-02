@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { NAV } from "@/lib/data";
+import Logo from "./Logo";
 
 export default function Nav() {
   const [active, setActive] = useState("");
@@ -40,8 +41,8 @@ export default function Nav() {
       }`}
     >
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-[1180px] items-center justify-between px-5 md:px-10">
-        <a href="#top" className="font-mono text-[13px] tracking-[0.18em] text-slate-200" aria-label="Back to top">
-          YPM<span className="text-indigo-400">/</span>
+        <a href="#top" className="flex items-center" aria-label="Yuktha Priya Masupalli, back to top">
+          <Logo size={26} />
         </a>
         <ul className="hidden items-center gap-7 lg:flex">
           {NAV.map((n) => (
